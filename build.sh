@@ -84,7 +84,7 @@ cp -r "${DIR}/debian-leptonlib" "${BUILD_DIR}/lept/leptonlib-${VERSION_LEPTONICA
 cd "${BUILD_DIR}/lept/leptonlib-${VERSION_LEPTONICA}" || exit 1
 debuild -i -us -uc -b || exit 1
 cd "${BUILD_DIR}/lept" || exit 1
-dpkg -i libleptonica-dev_*.deb libleptonica6_*_amd64.deb || exit 1
+sudo dpkg -i libleptonica-dev_*.deb libleptonica6_*_amd64.deb || exit 1
 ########## build tesseract ##########
 cd "${REPS_DIR}" || exit 1
 test -d "${REPS_DIR}/lang" || mkdir -p "${REPS_DIR}/lang"
