@@ -44,7 +44,7 @@ get_tessdata(){
     fi
 }
 
-while getopts "l:n" Option
+while getopts "l:nk:" Option
 do
     case $Option in
         l)
@@ -66,6 +66,7 @@ do
         done
         ;;
         n) BUILD="False" ;;
+        k) KEY=$OPTARG  ;;
     esac
 done
 shift $((OPTIND - 1))
@@ -194,6 +195,11 @@ fi
 
 patchelf --set-rpath '$ORIGIN' AppDir/usr/lib/lib* || exit 1
 
-appimagetool AppDir
+if [[ -z "${KEY}" ]]
+then
+    appimagetool AppDir
+else
+    appimagetool --sign --sign-key $KEY AppDir
+fi
 
 cp tesseract-${VERSION}-x86_64.AppImage ${DIR}
